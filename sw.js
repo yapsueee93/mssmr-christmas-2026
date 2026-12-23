@@ -1,6 +1,6 @@
 // Uses the network when available and the saved copy when offline.
-const CACHE = 'mssmr-xmas-v1';
-const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
+const CACHE = 'mssmr-xmas-v2';
+const FILES = ['./', 'index.html', 'bosses.webp', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));

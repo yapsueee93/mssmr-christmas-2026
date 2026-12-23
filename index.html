@@ -6,7 +6,7 @@
 <title>MSSMR CHRISTMAS 2026</title>
 <meta name="description" content="Gift exchange number draw.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0f2e27">
+<meta name="theme-color" content="#0b7a43">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="MSSMR Xmas">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -14,7 +14,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
-:root{--bg:#0f2e27;--panel:#194438;--line:#3a6a5b;--text:#fbf4e4;--soft:#bfd3ca;--gold:#f6c653;--red:#c5283d;--ink:#1c2925}
+:root{--bg:#0b7a43;--panel:#08603a;--line:#4fae7d;--text:#fffaf0;--soft:#e2f5e9;--gold:#ffe78f;--red:#d11f35;--ink:#1c2925}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--text);font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
@@ -25,7 +25,7 @@ h2{font-size:26px;line-height:1.2;margin:0;overflow-wrap:anywhere}
 p{margin:0;color:var(--soft)}
 label{font-weight:600}
 input{width:100%;min-height:52px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--text);font:inherit}
-input::placeholder{color:#a5bfb4}
+input::placeholder{color:#bfe0cd}
 button{font:inherit;font-weight:650;min-height:50px;padding:11px 16px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--text);cursor:pointer;touch-action:manipulation}
 button.main{background:var(--red);border-color:var(--red);color:#fff}
 button.big{min-height:66px;font-size:22px}
@@ -33,24 +33,29 @@ button.quiet{background:none;border-color:transparent;color:var(--soft)}
 button:disabled{opacity:.5;cursor:default}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.warn{color:#ffd3c4;font-weight:600}
+.warn{color:#ffe4d9;font-weight:600}
 .center{text-align:center}
 #lights{display:flex;justify-content:space-between;height:14px;margin:0 -6px}
 #lights i{width:9px;height:13px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;background:var(--c)}
-#tree{flex:1;min-height:230px;max-height:52vh;width:100%}
-#tree circle{fill:#2a5b4d}
-#status{font-size:19px;color:var(--text)}
-#ball{flex:1;min-height:250px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:22px;background:var(--text);color:var(--ink);position:relative}
+#tree{flex:none;height:clamp(100px,18vh,190px);width:100%}
+.bosses{background:url(bosses.webp) center bottom/contain no-repeat}
+#stage{flex:1;min-height:180px;margin:-8px -20px -14px}
+#go{box-shadow:0 0 0 3px #fffaf0}
+#peek{flex:none;height:clamp(80px,calc(100vh - 540px),205px);margin-bottom:-14px}
+#tree circle{fill:#065230}
+#status{font-size:18px;font-weight:600;color:var(--text)}
+#ball{flex:1;min-height:165px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:22px;background:var(--text);color:var(--ink);position:relative}
 #ball span{font-size:18px}
-#number{font-size:150px;line-height:1.05;font-weight:800;font-variant-numeric:tabular-nums;color:var(--red)}
-nav{position:sticky;bottom:0;z-index:2;background:var(--bg);margin:0 -20px calc(-16px - env(safe-area-inset-bottom));padding:10px 20px calc(16px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr 56px;gap:8px}
+#number{font-size:clamp(100px,17vh,130px);line-height:1.05;font-weight:800;font-variant-numeric:tabular-nums;color:var(--red)}
+nav{position:sticky;bottom:0;z-index:2;background:var(--bg);margin:0 -20px calc(-16px - env(safe-area-inset-bottom));padding:18px 20px calc(16px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr 56px;gap:8px}
+nav::before{content:"";position:absolute;inset:0 0 auto;height:8px;background:repeating-linear-gradient(115deg,#fffaf0 0 14px,var(--red) 14px 28px)}
 nav button[aria-current=page]{border-color:var(--gold);color:var(--gold)}
 nav button:last-child{padding:0}
 nav svg{width:24px;height:24px;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #rows{display:flex;flex-direction:column}
-#rows button{display:flex;gap:14px;align-items:baseline;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;background:var(--bg);font-weight:400;padding:11px 2px;overflow-wrap:anywhere}
+#rows button{display:flex;gap:14px;align-items:baseline;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;font-weight:400;padding:11px 2px;overflow-wrap:anywhere}
 #rows b{color:var(--gold);min-width:46px;font-size:21px;font-variant-numeric:tabular-nums}
-#rows em{color:#ffd3c4}
+#rows em{color:#ffe4d9}
 details{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--panel)}
 summary{font-weight:600;cursor:pointer}
 details>*+*{margin-top:12px}
@@ -76,12 +81,14 @@ details button.main{background:var(--red)}
   <p class="warn" id="nosave" role="alert" hidden>This phone isn’t saving the draw. Turn off private browsing before you start.</p>
 
   <section id="draw">
-    <svg id="tree" role="img" aria-label="Christmas tree with one light for each number"></svg>
     <p class="center" id="status" aria-live="polite"></p>
+    <svg id="tree" role="img" aria-label="Christmas tree with one light for each number"></svg>
+    <div class="bosses" id="stage" aria-hidden="true"></div>
     <button class="main big" id="go">Draw a number</button>
   </section>
 
   <section id="reveal" hidden>
+    <div class="bosses" id="peek" aria-hidden="true"></div>
     <div id="ball"><span id="caption"></span><div id="number"></div></div>
     <form id="nameform" style="display:flex;flex-direction:column;gap:12px">
       <label for="name">Who drew this number?</label>
@@ -178,7 +185,7 @@ function drawTree() {
   const star = document.createElementNS(NS, 'path');
   star.setAttribute('d', 'M0-14 2-8.5 8-8.3 3.2-4.7 5 1 0-2.4-5 1-3.2-4.7-8-8.3-2-8.5Z'); star.setAttribute('fill', '#f6c653'); out.push(star);
   const trunk = document.createElementNS(NS, 'rect');
-  for (const [k, v] of Object.entries({ x: -6, y: rows * 10 - 1, width: 12, height: 9, rx: 1, fill: '#a5673f' })) trunk.setAttribute(k, v);
+  for (const [k, v] of Object.entries({ x: -6, y: rows * 10 - 1, width: 12, height: 9, rx: 1, fill: '#8a4f2c' })) trunk.setAttribute(k, v);
   out.push(trunk);
   let n = 1;
   for (let r = 0; r < rows; r++) {
