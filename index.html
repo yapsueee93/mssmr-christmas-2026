@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MSSMR CHRISTMAS 2026</title>
+<meta name="description" content="Gift exchange number draw.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f2e27">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MSSMR Xmas">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{--bg:#0f2e27;--panel:#194438;--line:#3a6a5b;--text:#fbf4e4;--soft:#bfd3ca;--gold:#f6c653;--red:#c5283d;--ink:#1c2925}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+main{position:relative;z-index:1;max-width:520px;min-height:100vh;min-height:100dvh;margin:auto;padding:calc(12px + env(safe-area-inset-top)) 20px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px}
+section{display:flex;flex-direction:column;flex:1;gap:14px}
+h1{font-size:25px;line-height:1.2;margin:0;text-align:center;color:var(--gold);letter-spacing:.02em}
+h2{font-size:26px;line-height:1.2;margin:0;overflow-wrap:anywhere}
+p{margin:0;color:var(--soft)}
+label{font-weight:600}
+input{width:100%;min-height:52px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--text);font:inherit}
+input::placeholder{color:#a5bfb4}
+button{font:inherit;font-weight:650;min-height:50px;padding:11px 16px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--text);cursor:pointer;touch-action:manipulation}
+button.main{background:var(--red);border-color:var(--red);color:#fff}
+button.big{min-height:66px;font-size:22px}
+button.quiet{background:none;border-color:transparent;color:var(--soft)}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.warn{color:#ffd3c4;font-weight:600}
+.center{text-align:center}
+#lights{display:flex;justify-content:space-between;height:14px;margin:0 -6px}
+#lights i{width:9px;height:13px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;background:var(--c)}
+#tree{flex:1;min-height:230px;max-height:52vh;width:100%}
+#tree circle{fill:#2a5b4d}
+#status{font-size:19px;color:var(--text)}
+#ball{flex:1;min-height:250px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:22px;background:var(--text);color:var(--ink);position:relative}
+#ball span{font-size:18px}
+#number{font-size:150px;line-height:1.05;font-weight:800;font-variant-numeric:tabular-nums;color:var(--red)}
+nav{position:sticky;bottom:0;z-index:2;background:var(--bg);margin:0 -20px calc(-16px - env(safe-area-inset-bottom));padding:10px 20px calc(16px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr 56px;gap:8px}
+nav button[aria-current=page]{border-color:var(--gold);color:var(--gold)}
+nav button:last-child{padding:0}
+nav svg{width:24px;height:24px;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#rows{display:flex;flex-direction:column}
+#rows button{display:flex;gap:14px;align-items:baseline;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;background:var(--bg);font-weight:400;padding:11px 2px;overflow-wrap:anywhere}
+#rows b{color:var(--gold);min-width:46px;font-size:21px;font-variant-numeric:tabular-nums}
+#rows em{color:#ffd3c4}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--panel)}
+summary{font-weight:600;cursor:pointer}
+details>*+*{margin-top:12px}
+details input,details button{background:var(--bg)}
+details button.main{background:var(--red)}
+#snow{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+#snow i{position:absolute;top:-12px;border-radius:50%;background:#fff;opacity:.5;display:none}
+.bit{position:fixed;width:9px;height:13px;pointer-events:none;z-index:5}
+@media (prefers-reduced-motion:no-preference){
+#snow i{display:block;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(var(--dx),105vh)}}
+#lights i{animation:twinkle 2.4s ease-in-out infinite}
+@keyframes twinkle{50%{opacity:.35}}
+.pop{animation:pop .35s ease-out}@keyframes pop{from{transform:scale(.6)}}
+}
+</style>
+</head>
+<body>
+<div id="snow" aria-hidden="true"></div>
+<main>
+  <div id="lights" aria-hidden="true"></div>
+  <h1>MSSMR CHRISTMAS 2026</h1>
+  <p class="warn" id="nosave" role="alert" hidden>This phone isn’t saving the draw. Turn off private browsing before you start.</p>
+
+  <section id="draw">
+    <svg id="tree" role="img" aria-label="Christmas tree with one light for each number"></svg>
+    <p class="center" id="status" aria-live="polite"></p>
+    <button class="main big" id="go">Draw a number</button>
+  </section>
+
+  <section id="reveal" hidden>
+    <div id="ball"><span id="caption"></span><div id="number"></div></div>
+    <form id="nameform" style="display:flex;flex-direction:column;gap:12px">
+      <label for="name">Who drew this number?</label>
+      <input id="name" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" maxlength="80" placeholder="Name">
+      <p class="warn" id="nameerr" role="alert" hidden></p>
+      <button class="main" id="savename">Save name</button>
+    </form>
+    <div class="row"><button class="quiet" id="later">Add name later</button><button class="quiet" id="putback">Put number back</button></div>
+  </section>
+
+  <section id="list" hidden>
+    <input id="search" type="search" aria-label="Search by name or number" placeholder="Search by name or number">
+    <p id="summary"></p>
+    <details><summary>Numbers not drawn yet</summary><p id="remaining"></p></details>
+    <div class="row"><button id="copy">Copy list</button><button id="csv">Save for Excel</button></div>
+    <details id="settings"><summary>Settings</summary>
+      <form id="totalform"><label for="total">How many people?</label>
+        <div class="row" style="margin-top:8px"><input id="total" type="number" inputmode="numeric" min="2" max="500"><button>Update</button></div></form>
+      <p id="totalmsg" aria-live="polite"></p>
+      <button id="reset">Clear the draw</button>
+      <div id="confirm" hidden><p>This deletes every number and name. Save the list first if you need it.</p>
+        <div class="row" style="margin-top:10px"><button id="no">Keep the draw</button><button class="main" id="yes">Delete all</button></div></div>
+    </details>
+    <div id="rows"></div>
+  </section>
+
+  <nav aria-label="Main"><button id="navdraw">Draw</button><button id="navlist">List</button><button id="sound"></button></nav>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const KEY = 'mssmr-christmas-2026', MAX = 500;
+const COLOURS = ['#f6c653', '#ef6a6a', '#fbf4e4', '#7fc4e8'];
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// draws: { n: number, name: string } in the order drawn. pending: drawn, but not named yet.
+let state = { total: 100, draws: [], pending: null, sound: true };
+let editing = null, rolling = null, dupOk = '';
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && Array.isArray(s.draws)) state = { ...state, ...s }; } catch (e) {}
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(state)); $('nosave').hidden = true; }
+  catch (e) { $('nosave').hidden = false; }
+}
+
+/* ---- The draw: only numbers not yet used can come up ---- */
+function randomBelow(n) {
+  const limit = Math.floor(2 ** 32 / n) * n, a = new Uint32Array(1);
+  do crypto.getRandomValues(a); while (a[0] >= limit);
+  return a[0] % n;
+}
+function remaining() {
+  const used = new Set(state.draws.map(d => d.n)); used.add(state.pending);
+  return Array.from({ length: state.total }, (_, i) => i + 1).filter(n => !used.has(n));
+}
+
+/* ---- Christmas bits ---- */
+for (let i = 0; i < 18; i++) {
+  const l = document.createElement('i'); l.style.setProperty('--c', COLOURS[i % 4]);
+  l.style.animationDelay = -(i % 5) * .5 + 's'; $('lights').append(l);
+}
+for (let i = 0; i < 28; i++) {
+  const f = document.createElement('i'), size = 3 + Math.random() * 5, t = 9 + Math.random() * 10;
+  f.style.cssText = `left:${Math.random() * 100}%;width:${size}px;height:${size}px;animation-duration:${t}s;animation-delay:${-Math.random() * t}s`;
+  f.style.setProperty('--dx', (Math.random() * 80 - 40) + 'px'); $('snow').append(f);
+}
+function confetti() {
+  if (calm) return;
+  const r = $('ball').getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+  for (let i = 0; i < 36; i++) {
+    const b = document.createElement('div'); b.className = 'bit';
+    b.style.cssText = `left:${x}px;top:${y}px;background:${['#f6c653', '#c5283d', '#2f8f6b'][i % 3]}`;
+    document.body.append(b);
+    const a = Math.random() * 6.28, d = 90 + Math.random() * 130;
+    b.animate([{ transform: 'none', opacity: 1 }, { transform: `translate(${Math.cos(a) * d}px,${Math.sin(a) * d + 90}px) rotate(${Math.random() * 700}deg)`, opacity: 0 }],
+      { duration: 1100 + Math.random() * 500, easing: 'cubic-bezier(.15,.7,.4,1)' }).onfinish = () => b.remove();
+  }
+}
+let audio;
+function wakeAudio() {
+  if (!state.sound) return;
+  try { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); } catch (e) {}
+}
+function chime() {
+  if (!state.sound || !audio) return;
+  [784, 988, 1175, 1568].forEach((hz, i) => {
+    const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + i * .11;
+    o.type = 'triangle'; o.frequency.value = hz;
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.22, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + .9);
+    o.connect(g).connect(audio.destination); o.start(t); o.stop(t + 1);
+  });
+}
+function drawTree() {
+  const NS = 'http://www.w3.org/2000/svg', rows = Math.ceil((Math.sqrt(8 * state.total + 1) - 1) / 2);
+  const used = new Set(state.draws.map(d => d.n)), svg = $('tree'), out = [];
+  svg.setAttribute('viewBox', `${-rows * 5 - 5} -16 ${rows * 10 + 10} ${rows * 10 + 26}`);
+  const star = document.createElementNS(NS, 'path');
+  star.setAttribute('d', 'M0-14 2-8.5 8-8.3 3.2-4.7 5 1 0-2.4-5 1-3.2-4.7-8-8.3-2-8.5Z'); star.setAttribute('fill', '#f6c653'); out.push(star);
+  const trunk = document.createElementNS(NS, 'rect');
+  for (const [k, v] of Object.entries({ x: -6, y: rows * 10 - 1, width: 12, height: 9, rx: 1, fill: '#a5673f' })) trunk.setAttribute(k, v);
+  out.push(trunk);
+  let n = 1;
+  for (let r = 0; r < rows; r++) {
+    const count = Math.min(r + 1, state.total - n + 1);
+    for (let i = 0; i < count; i++, n++) {
+      const c = document.createElementNS(NS, 'circle');
+      c.setAttribute('cx', (i - (count - 1) / 2) * 10); c.setAttribute('cy', r * 10 + 5); c.setAttribute('r', 3.7);
+      if (used.has(n)) c.style.fill = COLOURS[(n * 7 + r) % 4];
+      out.push(c);
+    }
+  }
+  svg.replaceChildren(...out);
+}
+
+/* ---- Screens ---- */
+function show(id) {
+  for (const s of document.querySelectorAll('section')) s.hidden = s.id !== id;
+  $('navdraw').toggleAttribute('aria-current', false); $('navlist').toggleAttribute('aria-current', false);
+  if (id !== 'reveal') $(id === 'draw' ? 'navdraw' : 'navlist').setAttribute('aria-current', 'page');
+  document.querySelector('nav').hidden = id === 'reveal';
+  scrollTo(0, 0);
+}
+function showDraw(msg) {
+  if (state.pending !== null) return showReveal(state.pending);
+  editing = null;
+  const left = remaining().length;
+  drawTree();
+  $('status').textContent = left ? (msg ? msg + ' ' : '') + `${left} of ${state.total} numbers left` : `All ${state.total} numbers drawn. Merry Christmas!`;
+  $('go').hidden = !left;
+  show('draw');
+}
+function showReveal(n) {
+  const d = state.draws.find(d => d.n === n);
+  $('caption').textContent = d ? 'Number' : 'Your number is';
+  $('number').textContent = n; $('name').value = d ? d.name : '';
+  $('later').textContent = d ? 'Cancel' : 'Add name later';
+  $('putback').textContent = 'Put number back'; $('nameerr').hidden = true; dupOk = '';
+  $('nameform').inert = false; lock(false); show('reveal');
+}
+function lock(on) { for (const id of ['name', 'savename', 'later', 'putback']) $(id).disabled = on; }
+
+$('go').onclick = () => {
+  const pool = remaining();
+  if (!pool.length || state.pending !== null) return;
+  wakeAudio();
+  const n = pool[randomBelow(pool.length)];
+  state.pending = n; save(); // Saved before the animation, so closing the app can't change it.
+  editing = null; showReveal(n);
+  const done = () => { clearInterval(rolling); $('number').textContent = n; $('caption').textContent = 'Your number is'; lock(false); chime(); confetti();
+    $('number').classList.remove('pop'); void $('number').offsetWidth; $('number').classList.add('pop'); };
+  if (calm) return done();
+  lock(true); $('caption').textContent = 'Drawing…';
+  const roll = () => { $('number').textContent = 1 + randomBelow(state.total); }; roll();
+  rolling = setInterval(roll, 70); setTimeout(done, 1300);
+};
+function finish(name) {
+  if (editing !== null) { state.draws.find(d => d.n === editing).name = name; save(); editing = null; return showList(); }
+  const n = state.pending; state.draws.push({ n, name }); state.pending = null; save();
+  showDraw(name ? `${name} has number ${n}.` : `Number ${n} has no name yet.`);
+}
+$('nameform').onsubmit = e => {
+  e.preventDefault();
+  const name = $('name').value.trim().replace(/\s+/g, ' '), key = name.toLowerCase();
+  const fail = t => { $('nameerr').textContent = t; $('nameerr').hidden = false; };
+  if (!name) return fail('Type a name first.');
+  const dup = state.draws.find(d => d.n !== editing && d.name.toLowerCase() === key);
+  if (dup && dupOk !== key) { dupOk = key; return fail(`${dup.name} already has number ${dup.n}. If this is someone else, tap Save name again.`); }
+  $('name').blur(); finish(name);
+};
+$('later').onclick = () => editing !== null ? showList() : finish('');
+$('putback').onclick = () => {
+  if ($('putback').textContent !== 'Tap again to confirm') { $('putback').textContent = 'Tap again to confirm'; return; }
+  const n = editing !== null ? editing : state.pending;
+  state.draws = state.draws.filter(d => d.n !== n);
+  if (state.pending === n) state.pending = null;
+  save(); showDraw(`Number ${n} is back in.`);
+};
+
+const sorted = () => [...state.draws].sort((a, b) => a.n - b.n);
+function renderRows() {
+  const q = $('search').value.trim().toLowerCase();
+  const hits = sorted().filter(d => !q || String(d.n) === q || d.name.toLowerCase().includes(q));
+  $('rows').replaceChildren(...hits.map(d => {
+    const b = document.createElement('button'), n = document.createElement('b'), t = document.createElement(d.name ? 'span' : 'em');
+    n.textContent = d.n; t.textContent = d.name || 'Tap to add a name'; b.append(n, t);
+    b.onclick = () => { editing = d.n; showReveal(d.n); }; return b;
+  }));
+  const blank = state.draws.filter(d => !d.name).length;
+  $('summary').textContent = q && !hits.length ? 'No match.' : !state.draws.length ? 'No numbers drawn yet.' :
+    `${state.draws.length} of ${state.total} drawn` + (blank ? `, ${blank} without a name` : '') + '. Tap a row to edit it.';
+}
+function showList() {
+  editing = null; renderRows();
+  $('remaining').textContent = remaining().join(', ') || 'None. Every number has been drawn.';
+  $('copy').disabled = $('csv').disabled = !state.draws.length;
+  $('total').value = state.total; $('totalmsg').textContent = ''; $('confirm').hidden = true; $('reset').hidden = false;
+  show('list');
+}
+$('search').oninput = renderRows;
+$('navdraw').onclick = () => showDraw();
+$('navlist').onclick = showList;
+$('totalform').onsubmit = e => {
+  e.preventDefault();
+  const v = Number($('total').value), min = Math.max(2, ...state.draws.map(d => d.n));
+  if (!Number.isInteger(v) || v < min || v > MAX) { $('totalmsg').textContent = `Enter a whole number from ${min} to ${MAX}.` + (min > 2 ? ` Number ${min} has already been drawn.` : ''); return; }
+  state.total = v; save(); showList(); $('totalmsg').textContent = `Updated. Numbers now run from 1 to ${v}.`;
+};
+$('reset').onclick = () => { $('reset').hidden = true; $('confirm').hidden = false; };
+$('no').onclick = () => { $('reset').hidden = false; $('confirm').hidden = true; };
+$('yes').onclick = () => { state.draws = []; state.pending = null; save(); $('search').value = ''; showDraw(); };
+
+function flash(id, text) { const b = $(id), old = b.dataset.label || (b.dataset.label = b.textContent); b.textContent = text; setTimeout(() => { b.textContent = old; }, 1800); }
+$('copy').onclick = async () => {
+  try { await navigator.clipboard.writeText('MSSMR CHRISTMAS 2026\n' + sorted().map(d => `${d.n}. ${d.name || '(no name)'}`).join('\n')); flash('copy', 'Copied'); }
+  catch (e) { flash('copy', 'Couldn’t copy'); }
+};
+$('csv').onclick = async () => {
+  const cell = s => '"' + (/^[=+\-@]/.test(s) ? "'" + s : s).replace(/"/g, '""') + '"';
+  const text = '\ufeffNumber,Name\r\n' + sorted().map(d => d.n + ',' + cell(d.name)).join('\r\n');
+  const file = new File([text], 'mssmr-christmas-2026.csv', { type: 'text/csv' });
+  if (matchMedia('(pointer: coarse)').matches && navigator.canShare && navigator.canShare({ files: [file] })) {
+    try { await navigator.share({ files: [file] }); return; } catch (e) { if (e.name === 'AbortError') return; }
+  }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+};
+function soundIcon() {
+  $('sound').innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/>' + (state.sound ? '<path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/>' : '<path d="m17 9 5 6M22 9l-5 6"/>') + '</svg>';
+  $('sound').setAttribute('aria-label', state.sound ? 'Turn sound off' : 'Turn sound on');
+}
+$('sound').onclick = () => { state.sound = !state.sound; save(); soundIcon(); if (state.sound) { wakeAudio(); chime(); } };
+
+save(); soundIcon(); showDraw();
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
